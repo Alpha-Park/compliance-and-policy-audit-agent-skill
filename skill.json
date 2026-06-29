@@ -1,0 +1,27 @@
+{
+  "name": "compliance-and-policy-audit-agent-skill",
+  "description": "Compliance and Policy Audit Agent Skill. Scans agreements and policies for regulatory compatibility (GDPR/CCPA/SOC2), outputs non-compliance flags, and suggests correction snippets.",
+  "version": "1.0.0",
+  "author": "alphaparkinc",
+  "inputs": {
+    "policy_document": {
+      "type": "string"
+    },
+    "regulations": {
+      "type": "array",
+      "items": { "type": "string" },
+      "default": ["GDPR", "CCPA"]
+    }
+  },
+  "outputs": {
+    "compliance_status": {
+      "type": "object",
+      "properties": {
+        "is_compliant": { "type": "boolean" },
+        "missing_clauses": { "type": "array", "items": { "type": "string" } },
+        "suggested_clauses": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  },
+  "prompt": "You are a legal and security compliance agent. Audit the provided {{policy_document}} for alignment with {{regulations}} requirements, highlight gaps, and output drafting recommendations."
+}
